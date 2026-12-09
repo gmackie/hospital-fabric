@@ -20,9 +20,9 @@
     "test:console": "npm run build && playwright test",
     "dev:cloud": "npm run build && wrangler dev --config apps/worker/wrangler.cloud.jsonc --local",
     "build:cloud": "npm run build && node scripts/prepare-cloud-deploy.mjs",
-    "check:cloud": "npm run build:cloud && wrangler deploy --config apps/worker/dist/wrangler.json --keep-vars --dry-run --outdir .validation-tools/cloud-dry-run",
-    "migrate:cloud": "wrangler d1 migrations apply DB --config apps/worker/wrangler.cloud.jsonc --remote && wrangler d1 migrations apply LIS_DB --config apps/worker/wrangler.cloud.jsonc --remote",
-    "deploy:cloud": "npm run build:cloud && npm run migrate:cloud && wrangler deploy --config apps/worker/dist/wrangler.json --keep-vars",
+    "check:cloud": "npm run build:cloud && cf deploy --no-provision --dry-run",
+    "migrate:cloud": "cf d1 migrations apply 64d630cc-4385-4519-88ca-d4ed488eeeda --dir apps/worker/migrations/core && cf d1 migrations apply 89fd3be4-d85a-4e48-a676-faf269100677 --dir apps/worker/migrations/sim_lis",
+    "deploy:cloud": "npm run build:cloud && npm run migrate:cloud && cf deploy --no-provision",
     "test:real-contracts": "node --test tests/real-adapters.test.mjs",
     "probe:real": "node scripts/probe-real-services.mjs",
     "smoke:celld": "npm run build && npm run dev:secrets && CELLD_BIN=${CELLD_BIN:-./.validation-tools/bin/celld} node scripts/smoke-workerd.mjs",
@@ -39,10 +39,12 @@
     "@types/node": "26.6.6",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "cf": "1.0.0",
     "esbuild": "0.28.2",
+    "node": "26.13.1",
     "oxlint": "1.94.0",
     "oxlint-tsgolint": "7.0.2007",
     "typescript": "7.0.2",
-    "wrangler": "4.164.0"
+    "wrangler": "4.172.1"
   }
 }

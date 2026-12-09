@@ -1,4 +1,5 @@
 node_modules/
+.cloudflare/
 apps/worker/dist/
 apps/worker/.celld/
 apps/worker/.wrangler/
