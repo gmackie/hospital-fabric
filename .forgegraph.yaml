@@ -13,6 +13,7 @@ stages:
           appDir: "."
           buildCommand: npm run build:cloud
           deployTool: cf
+          skipStageBindings: true
           syncSecrets: false
           healthCheckUrl: https://hospital.gmac.io/healthz
 health:
