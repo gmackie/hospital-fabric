@@ -12,8 +12,9 @@ stages:
           workerName: hospital-fabric-cloud
           appDir: "."
           buildCommand: npm run build:cloud
-          deployCommand: npx wrangler deploy --config apps/worker/dist/wrangler.json --keep-vars
-          syncSecrets: "false"
+          deployTool: cf
+          syncSecrets: false
+          healthCheckUrl: https://hospital.gmac.io/healthz
 health:
   url: https://hospital.gmac.io/healthz
   interval: 60
